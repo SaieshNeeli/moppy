@@ -80,3 +80,8 @@ moppy ./src --dry-run --reorganize
 - [black](https://black.readthedocs.io/) — code formatter  
 - [isort](https://pycqa.github.io/isort/) — import sorter  
 - [autoflake](https://github.com/PyCQA/autoflake) — unused import/variable remover
+
+## PyPI badge
+
+[![PyPI](https://img.shields.io/pypi/v/moppy-tool)](https://pypi.org/project/moppy-tool/)
+[![Python](https://img.shields.io/pypi/pyversions/moppy-tool)](https://pypi.org/project/moppy-tool/)
