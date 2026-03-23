@@ -1,0 +1,37 @@
+# moppy Completion Walkthrough
+
+I have reviewed and set up the `moppy` project. Here is a summary of the work done and how you can test your [myfile.py](file:///c:/Users/SaiSivaPrakashNeeli/OneDrive%20-%20Kodefast/Desktop/clean_code_package/moppy/myfile.py) using this tool.
+
+## What was done
+1. **Installed Dependencies**: Set up `moppy` and its dependencies (`click`, `black`, `isort`, `autoflake`) inside the virtual environment `venv`.
+2. **Fixed Unicode Encoding Error**: Modified `click.echo` in [cli.py](file:///c:/Users/SaiSivaPrakashNeeli/OneDrive%20-%20Kodefast/Desktop/clean_code_package/moppy/moppy/cli.py) to remove emojis, resolving a `UnicodeEncodeError` when printing on the default Windows terminal (`cp1252`).
+3. **Fixed Windows Subprocess Bug**: Changed `subprocess.run(["black", path])` to `subprocess.run([sys.executable, "-m", "black", path])` ensuring it reliably finds executables when running through a virtual environment script wrapper without explicitly requiring system PATH activation.
+4. **Fixed Bug in [cli.py](file:///c:/Users/SaiSivaPrakashNeeli/OneDrive%20-%20Kodefast/Desktop/clean_code_package/moppy/moppy/cli.py) Logic**: In the initial code, the formatter ran *before* removing comments. The python `tokenize` parser wipes out some spacing when stripping comments. I moved the formatting logic *after* removing comments so that `black` cleans up the file correctly at the end.
+
+## How to use and test [myfile.py](file:///c:/Users/SaiSivaPrakashNeeli/OneDrive%20-%20Kodefast/Desktop/clean_code_package/moppy/myfile.py)
+
+Since the package is installed in your `.venv`, make sure your virtual environment is activated, or use the path to the executable.
+
+### 1. Dry run (preview)
+To see what would change without modifying the file:
+```bash
+# In your terminal
+.\venv\Scripts\activate
+moppy myfile.py --dry-run
+```
+
+### 2. Remove comments and format
+Run the full clean logic:
+```bash
+# In your terminal
+.\venv\Scripts\activate
+moppy myfile.py --remove-comments
+```
+
+### Reviewing the results
+After running the command on [myfile.py](file:///c:/Users/SaiSivaPrakashNeeli/OneDrive%20-%20Kodefast/Desktop/clean_code_package/moppy/myfile.py), you will notice that:
+- It removed unused imports (`import os`, `import sys`, `import random`).
+- Removed all inline comments and block comments.
+- Ran `black` and `isort` to give the code professional styling.
+
+*(Note: `import math` and `import json` were kept initially because the `  # unused import` comment was preserving them from autoflake's aggressive removal. After `moppy` strips out the comments, a simple subsequent run will remove them natively!)*

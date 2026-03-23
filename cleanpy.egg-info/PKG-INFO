@@ -1,0 +1,16 @@
+Metadata-Version: 2.4
+Name: moppy
+Version: 1.0.0
+Summary: Clean and format Python source files from the command line.
+Requires-Python: >=3.8
+Description-Content-Type: text/markdown
+Requires-Dist: click>=8.0
+Requires-Dist: black>=23.0
+Requires-Dist: isort>=5.0
+Requires-Dist: autoflake>=2.0
+
+# moppy
+A CLI tool that cleans Python files in one command — fixes formatting, removes comments, sorts imports, and reports issues.
+
+## Usage
+`moppy <path>`

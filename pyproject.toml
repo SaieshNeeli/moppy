@@ -1,0 +1,48 @@
+[build-system]
+requires      = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name            = "moppy-tool"
+version         = "1.0.0"
+description     = "CLI tool to clean, format and reorganize Python source files."
+readme          = "README.md"
+requires-python = ">=3.10"
+license         = { text = "MIT" }
+
+authors = [
+    { name = "Sai Siva Prakash Neeli", email = "your@email.com" }
+]
+
+keywords = ["python", "formatter", "cleaner", "linter", "cli", "black", "isort"]
+
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Utilities",
+]
+
+dependencies = [
+    "click>=8.0",
+    "black>=23.0",
+    "isort>=5.0",
+    "autoflake>=2.0",
+]
+
+[project.urls]
+Homepage   = "https://github.com/yourusername/moppy"
+Repository = "https://github.com/yourusername/moppy"
+Issues     = "https://github.com/yourusername/moppy/issues"
+
+[project.scripts]
+moppy = "moppy.cli:main"
+
+[tool.setuptools.packages.find]
+where   = ["."]
+include = ["moppy*"]

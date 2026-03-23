@@ -1,0 +1,4 @@
+click>=8.0
+black>=23.0
+isort>=5.0
+autoflake>=2.0
